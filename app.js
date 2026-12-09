@@ -48,7 +48,7 @@ async function load(ma) {
 
 // ---------- ngôn ngữ ----------
 let lang = store.get('lang', 'vi');
-$('#lang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set('lang', lang); route(); };
+const doiLang = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set('lang', lang); route(); };
 const ten = (o) => (o && (o[lang] || o.vi || o.en)) || '';
 
 // ---------- khung màn hình ----------
@@ -56,6 +56,7 @@ function frame(title, { back = true, langBtn = false } = {}) {
   $('#title').textContent = title;
   $('#back').style.visibility = back ? 'visible' : 'hidden';
   $('#lang').hidden = !langBtn;
+  $('#lang').onclick = doiLang;
   $('#lang').textContent = lang === 'vi' ? 'VIE' : 'ENG';
   window.scrollTo(0, 0);
 }
@@ -172,11 +173,11 @@ function route() {
     if (p[1]) return danhSach(p[1]);
     return chonBo();
   }
-  if (p[0] === 'gieo') return sapCo('Gieo quẻ');
+  if (p[0] === 'gieo') return gieoRoute(p[1]);
   if (p[0] === 'ghi-chu') return sapCo('Ghi chú');
   return welcome();
 }
 window.addEventListener('hashchange', route);
-route();
+window.addEventListener('DOMContentLoaded', route);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

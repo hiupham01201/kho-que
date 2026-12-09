@@ -24,3 +24,5 @@ summary { padding: 10px 0; font-weight: 600; }
 .nav a { color: inherit; }
 .note { color: #888; font-size: 14px; }
 h2.grp { font-size: 15px; color: #888; margin: 20px 0 4px; }
+button.big { background: none; font-family: inherit; }
+select { font-size: 16px; }

@@ -1,6 +1,6 @@
 // Lưu toàn bộ app để chạy offline. Đổi CACHE khi cập nhật code hoặc dữ liệu.
-const CACHE = 'kho-que-v1';
-const CORE = ['./', 'index.html', 'app.js', 'style.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
+const CACHE = 'kho-que-v2';
+const CORE = ['./', 'index.html', 'app.js', 'gieo.js', 'data/tarot-trai-bai.json', 'style.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'data/version.json', 'data/kinh-dich.json', 'data/tarot.json', 'data/xam-quan-am.json', 'data/xam-quan-thanh.json'];
 
 self.addEventListener('install', e => {

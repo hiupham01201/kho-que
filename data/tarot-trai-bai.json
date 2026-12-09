@@ -1,0 +1,7 @@
+{
+  "ghi_chu": "Kiểu trải bài Tarot. Thêm kiểu mới bằng cách thêm một mục. dau = số lá bốc lần đầu; them = cho bốc thêm từng lá; vi_tri = tên vị trí (tuỳ chọn).",
+  "kieu": [
+    { "ma": "1-la", "ten": "Bốc 1 lá", "dau": 1, "them": true, "vi_tri": [] },
+    { "ma": "3-la", "ten": "Bốc 3 lá", "dau": 3, "them": true, "vi_tri": [] }
+  ]
+}

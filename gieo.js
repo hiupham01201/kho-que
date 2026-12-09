@@ -18,6 +18,7 @@ function gieoRoute(ma) {
   }
   const b = BO.find(x => x.ma === ma);
   if (!b) return welcome();
+  phien = null;
   frame('Gieo · ' + b.ten, { langBtn: ma === 'tarot' || ma === 'van-thu' });
   ({ 'kinh-dich': gieoKD, 'van-thu': gieoVT, 'tarot': gieoTarot, 'xam-quan-am': gieoXam, 'xam-quan-thanh': gieoXam })[ma](b);
 }

@@ -26,3 +26,5 @@ summary { padding: 10px 0; font-weight: 600; }
 h2.grp { font-size: 15px; color: #888; margin: 20px 0 4px; }
 button.big { background: none; font-family: inherit; }
 select { font-size: 16px; }
+textarea { width: 100%; padding: 10px; font: inherit; border: 1px solid #ccc; border-radius: 10px; background: inherit; color: inherit; }
+h3 { font-size: 15px; color: #888; margin: 18px 0 6px; }

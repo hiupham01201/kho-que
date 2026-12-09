@@ -42,6 +42,7 @@ async function load(ma) {
   let d;
   if (BO.find(b => b.ma === ma).rieng) d = await idbGet('data:' + ma);
   else d = await (await fetch('data/' + ma + '.json')).json();
+  if (d?.anh_nhung) d.muc.forEach(m => { m._anh = d.anh_nhung[m.anh] || null; });
   if (d) cache[ma] = d;
   return d;
 }
@@ -115,7 +116,7 @@ async function nhapRieng(b) {
       const d = JSON.parse(await e.target.files[0].text());
       if (d.bo !== b.ma || !Array.isArray(d.muc)) throw new Error('File không đúng bộ ' + b.ten);
       await idbSet('data:' + b.ma, d);
-      cache[b.ma] = d;
+      delete cache[b.ma];
       route();
     } catch (err) { $('#msg').textContent = 'Không nạp được: ' + err.message; }
   };
@@ -174,7 +175,7 @@ function route() {
     return chonBo();
   }
   if (p[0] === 'gieo') return gieoRoute(p[1]);
-  if (p[0] === 'ghi-chu') return sapCo('Ghi chú');
+  if (p[0] === 'ghi-chu') return trangGhiChu(p[1]);
   return welcome();
 }
 window.addEventListener('hashchange', route);

@@ -1,5 +1,5 @@
 // Lưu toàn bộ app để chạy offline. Đổi CACHE khi cập nhật code hoặc dữ liệu.
-const CACHE = 'kho-que-v2';
+const CACHE = 'kho-que-v3';
 const CORE = ['./', 'index.html', 'app.js', 'gieo.js', 'data/tarot-trai-bai.json', 'style.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'data/version.json', 'data/kinh-dich.json', 'data/tarot.json', 'data/xam-quan-am.json', 'data/xam-quan-thanh.json'];
 
@@ -20,5 +20,14 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  const url = new URL(e.request.url);
+  if (url.pathname.includes('/images/')) { // ảnh: lấy từ máy trước
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    return;
+  }
+  // code và dữ liệu: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
+  e.respondWith(fetch(e.request).then(r => {
+    if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }
+    return r;
+  }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });

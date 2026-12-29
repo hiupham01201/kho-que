@@ -1,5 +1,5 @@
 // Lưu toàn bộ app để chạy offline. Đổi CACHE khi cập nhật code hoặc dữ liệu.
-const CACHE = 'kho-que-v6';
+const CACHE = 'kho-que-v7';
 const CORE = ['./', 'index.html', 'app.js', 'gieo.js', 'ghichu.js', 'data/tarot-trai-bai.json', 'style.css', 'fonts.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'data/version.json', 'data/kinh-dich.json', 'data/tarot.json', 'data/xam-quan-am.json', 'data/xam-quan-thanh.json'];
 

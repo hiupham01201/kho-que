@@ -113,7 +113,7 @@ function dong(b, m) {
     <span class="so">${esc(m.so)}</span>${hexHtml(m.gieo.hao, 'sm')}<span class="t">${esc(ten(m.ten))}</span></a>`;
   const a = anhSrc(b, m);
   return `<a class="row" href="#/tra-cuu/${b.ma}/${encodeURIComponent(m.id)}">
-    ${a ? `<img src="${esc(a)}" alt="" loading="lazy">` : ''}
+    ${a ? `<img class="${b.ma === 'van-thu' ? 'vuong' : ''}" src="${esc(a)}" alt="" loading="lazy">` : ''}
     <span class="so">${esc(m.so)}</span>
     <span class="t">${esc(ten(m.ten))}<br><span class="tag">${esc(nhanText(m))}</span></span></a>`;
 }
@@ -162,7 +162,7 @@ function headHtml(b, m, ks, extra = '', dongHao = []) {
       ${/^Quẻ \d/.test(ten(m.ten)) ? `<span class="kicker">${esc(nhanText(m))}</span><h2>Xăm số ${esc(m.so)}</h2>` : `<span class="kicker">Xăm số ${esc(m.so)} · ${esc(nhanText(m))}</span><h2>${esc(ten(m.ten))}</h2>`}${extra}</div></div>`;
   }
   const a = anhSrc(b, m);
-  const hinh = b.ma === 'kinh-dich' ? hexHtml(m.gieo.hao, '', dongHao) : (a ? `<img src="${esc(a)}" alt="">` : '');
+  const hinh = b.ma === 'kinh-dich' ? hexHtml(m.gieo.hao, '', dongHao) : (a ? `<img class="${b.ma === 'van-thu' ? 'vuong' : ''}" src="${esc(a)}" alt="">` : '');
   const kicker = b.ma === 'kinh-dich' ? `Quẻ thứ ${m.so} · ${m.so <= 30 ? 'Thượng kinh' : 'Hạ kinh'}`
     : b.ma === 'tarot' ? esc(nhanText(m)) : `Quẻ thứ ${esc(m.so)}${m.gieo?.am ? ' · ' + esc(m.gieo.am) : ''}`;
   return `<div class="head">${hinh}<span class="kicker">${kicker}</span><h2>${esc(ten(m.ten))}</h2>${extra}</div>`;

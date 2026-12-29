@@ -9,6 +9,22 @@ function rnd(n) { // số nguyên 0..n-1, không lệch
 const lk = (ma, m) => `#/tra-cuu/${ma}/${encodeURIComponent(m.id)}`;
 const btn = (id, t, cls = '') => `<button class="big ${cls}" id="${id}">${t}</button>`;
 const TANG = { AH: 'ཨ', RA: 'ར', PA: 'པ', TSA: 'ཙ', NA: 'ན', DHI: 'དྷཱི' }; // âm thần chú Văn Thù, chữ Tạng
+const dieHtml = (a, nho) => `<div class="die${nho ? ' nho' : ''}${a === 'DHI' ? ' dai' : ''}" aria-label="${a}"><span>${TANG[a]}</span></div>`;
+// căn chữ Tạng vào chính giữa ô theo nét chữ thật (font Tạng có khoảng trống trên/dưới rất lớn)
+function canhChu() {
+  const ctx = document.createElement('canvas').getContext('2d');
+  view.querySelectorAll('.die span').forEach(sp => {
+    const cs = getComputedStyle(sp), L = parseFloat(cs.fontSize);
+    ctx.font = `${cs.fontSize} ${cs.fontFamily}`;
+    const m = ctx.measureText(sp.textContent);
+    if (!m.fontBoundingBoxAscent) return;
+    const base = (L - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+    const giua = base + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
+    const ngang = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 - m.width / 2;
+    sp.style.transform = `translate(${-ngang}px, ${L / 2 - giua}px)`;
+  });
+}
+document.fonts?.ready.then(() => canhChu());
 let phien = null; // lần gieo đang mở (để lưu vào ghi chú)
 
 function gieoRoute(ma) {
@@ -88,7 +104,7 @@ async function gieoVT(b) {
   if (!d) return nhapRieng(b);
   const mat = Object.entries(d.cach_gieo.mat).sort((a, c) => a[1] - c[1]); // [[DHI,1],…]
   view.innerHTML = cauHoi() + `
-    <div class="dice" style="margin-top:22px">${mat.map(([a]) => `<div class="die" style="width:44px;height:44px;font-size:20px;border-radius:10px" aria-label="${a}">${TANG[a]}</div>`).join('')}</div>
+    <div class="dice" style="margin-top:22px">${mat.map(([a]) => dieHtml(a, true)).join('')}</div>
     <p class="center tag">Sáu mặt xúc xắc: ${mat.map(([a, n]) => `${n} ${a}`).join(' · ')}</p>
     <div style="margin-top:18px">${btn('g', 'Gieo 2 lần')}</div>
     <details><summary>Nhập tay kết quả gieo thật</summary>
@@ -98,8 +114,9 @@ async function gieoVT(b) {
   const xem = (a, c, cach) => {
     const q = d.muc.find(m => m.gieo.xx === `${a}-${c}`);
     phien = { bo: 'van-thu', cach, cau_hoi: layCauHoi(), ket_qua: [{ id: q.id, xx: `${a}-${c}` }] };
-    ketQuaMot(b, q, `<div class="dice">${[a, c].map(n => `<div class="die" aria-label="${ten6[n]}">${TANG[ten6[n]]}</div>`).join('')}</div>`, 'tren');
+    ketQuaMot(b, q, `<div class="dice">${[a, c].map(n => dieHtml(ten6[n])).join('')}</div>`, 'tren');
   };
+  canhChu();
   $('#g').onclick = () => xem(rnd(6) + 1, rnd(6) + 1, 'ngau-nhien');
   $('#tay').onclick = () => xem(+$('#x1').value, +$('#x2').value, 'nhap-tay');
 }
@@ -189,6 +206,7 @@ function ketQuaMot(b, q, extra, viTri) {
     ${ks.filter(k => k.lop !== 2 && k.ma !== 'han').map(khoiHtml).join('')}
     ${l2.length ? `<details><summary>Xem thêm · ${l2.length} mục</summary>${l2.map(khoiHtml).join('')}</details>` : ''}
     ${nutCuoi(b.ma)}`;
+  canhChu();
   $('#lang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set('lang', lang); ketQuaMot(b, q, extra, viTri); };
   ganNutCuoi(b.ma);
 }

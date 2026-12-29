@@ -96,7 +96,10 @@ button.big, button.btn { display: flex; align-items: center; justify-content: ce
 .haorow.d { color: var(--accent); } .haorow.d .line i { background: var(--accent); }
 .haorow.cho .line i { background: var(--rule); } .haorow.cho { color: var(--muted); }
 .dice { display: flex; justify-content: center; gap: 16px; margin: 12px 0 4px; }
-.die { width: 72px; height: 72px; border: 1.5px solid var(--ink); border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 34px/1 var(--tib); }
+.die { width: 72px; height: 72px; border: 1.5px solid var(--ink); border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 52px/1 var(--tib); overflow: hidden; }
+.die span { display: block; line-height: 1; }
+.die.dai { font-size: 34px; }
+.die.nho { width: 44px; height: 44px; border-radius: 10px; font-size: 30px; } .die.nho.dai { font-size: 20px; }
 .xamso { width: 120px; height: 120px; margin: 8px auto; border: 1.5px solid var(--accent); border-radius: 16px; color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; }
 .xamso b { font-size: 52px; font-weight: 400; line-height: 1.1; }
 .keo { display: flex; justify-content: center; gap: 16px; margin: 14px 0 4px; }

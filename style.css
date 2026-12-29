@@ -181,3 +181,18 @@ label { font: 15px var(--sans); }
 .card.moi .t { animation: hienra .5s calc(var(--tre, 0s) + .55s) ease-out both; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+/* bát tự */
+input[type=date], input[type=time] { width: 100%; padding: 10px 16px; font: 16px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 22px; min-height: 44px; }
+.bt-bang { display: grid; grid-template-columns: 68px repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.bt-cot { display: grid; grid-template-rows: 34px 44px 52px 52px 56px 56px; text-align: center; align-items: center; border-left: 1px solid var(--rule); }
+.bt-cot > * { padding: 0 2px; }
+.bt-cot.bt-nhan { border-left: none; text-align: left; font: 12px var(--sans); color: var(--muted); padding-left: 8px; }
+.bt-cot b { font-size: 26px; font-weight: 600; }
+.bt-cot.nc { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.bt-tru { font: 600 12px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--rule); align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.bt-cot.bt-nhan .bt-tru, .bt-cot.bt-nhan span:first-child { border-bottom: 1px solid var(--rule); align-self: stretch; }
+.bt-cot .tag { font-size: 12px; line-height: 1.35; }
+.bt-hanh > div { display: grid; grid-template-columns: 48px 1fr 22px 22px; gap: 10px; align-items: center; height: 34px; font: 14px var(--sans); }
+.bt-hanh i { display: block; height: 10px; border-radius: 5px; min-width: 2px; }
+.bt-hanh b { text-align: right; } .bt-hanh em { font-style: normal; color: var(--muted); text-align: right; }

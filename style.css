@@ -47,7 +47,7 @@ select { width: auto; padding: 6px 12px; }
 .row .so { width: 30px; text-align: right; font-size: 14px; color: var(--accent); }
 .row .t { flex: 1; font-size: 18px; line-height: 1.4; }
 .tag { font: 13px/1.5 var(--sans); color: var(--muted); }
-h2.grp { margin: 24px 0 4px; font: 600 12px var(--sans); letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+
 
 /* hình quẻ (vạch mực) */
 .hex { display: flex; flex-direction: column; gap: 7px; width: 84px; flex: none; }
@@ -68,7 +68,7 @@ h2.grp { margin: 24px 0 4px; font: 600 12px var(--sans); letter-spacing: 1.5px; 
 .head.side .kicker { margin-top: 4px; }
 .han { writing-mode: vertical-rl; font: 19px/1.9 var(--han); letter-spacing: 3px; max-height: 210px; white-space: pre-line; }
 .badge { align-self: flex-start; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font: 12px var(--sans); }
-.khoi h3, h3 { margin: 22px 0 6px; font: 600 12px var(--sans); letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+.khoi h3, h3, h2.grp { display: inline-block; margin: 22px 0 8px; padding: 4px 10px; border-radius: 8px; font: 600 12px/1.5 var(--sans); letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
 .khoi p { margin: 0 0 8px; }
 .tho { white-space: pre-line; font-style: italic; }
 .khoi.dong h3::before { content: '● '; }
@@ -110,7 +110,7 @@ button.big, button.btn { display: flex; align-items: center; justify-content: ce
 .card img { width: 76px; height: 130px; object-fit: cover; border-radius: 8px; border: 1px solid var(--rule); flex: none; }
 .card img.nguoc { transform: rotate(180deg); }
 .card .t { flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.card .t > span:first-child { font: 600 12px var(--sans); letter-spacing: 1.5px; color: var(--accent); }
+.card .t > span:first-child { align-self: flex-start; padding: 2px 8px; border-radius: 8px; font: 600 11px/1.5 var(--sans); letter-spacing: 1.5px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
 .card .t b { font-size: 19px; font-weight: 600; }
 .card .t p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
 .card .t a { font: 13px var(--sans); color: var(--muted); margin-top: 4px; }

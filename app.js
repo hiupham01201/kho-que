@@ -206,6 +206,11 @@ function route() {
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', route);
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+// Tự cập nhật: kiểm tra bản mới khi mở app và mỗi lần quay lại app (iPhone giữ app chạy nền nên không tự tải lại)
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => {
+  r.update();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
+  setInterval(() => r.update().catch(() => {}), 30 * 60 * 1000);
+}).catch(() => {});
 let daReload = false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!daReload) { daReload = true; location.reload(); } });

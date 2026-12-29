@@ -1,5 +1,5 @@
 'use strict';
-const BAN = '9 · 29/12';
+const BAN = '10 · 29/12';
 // Kho Quẻ – bước 1: khung app, offline, Tra cứu 5 bộ. Gieo quẻ và Ghi chú làm ở bước sau.
 
 const BO = [
@@ -158,9 +158,9 @@ function khoiHtml(k) {
 // phần đầu trang quẻ, dùng chung cho Tra cứu và Kết quả gieo
 function headHtml(b, m, ks, extra = '', dongHao = []) {
   const han = ks.find(k => k.ma === 'han');
-  if (han) {
-    const t = (Array.isArray(han.van_ban) ? han.van_ban.join(' / ') : han.van_ban).replace(/\s*\/\s*/g, '\n');
-    return `<div class="head side"><div class="han" lang="zh-Hant">${esc(t)}</div><div class="meta">
+  if (han || b.ma.startsWith('xam')) {
+    const t = han ? (Array.isArray(han.van_ban) ? han.van_ban.join(' / ') : han.van_ban).replace(/\s*\/\s*/g, '\n') : '';
+    return `<div class="head side">${t ? `<div class="han" lang="zh-Hant">${esc(t)}</div>` : ''}<div class="meta">
       ${/^Quẻ \d/.test(ten(m.ten)) ? `<span class="kicker">${esc(nhanText(m))}</span><h2>Xăm số ${esc(m.so)}</h2>` : `<span class="kicker">Xăm số ${esc(m.so)} · ${esc(nhanText(m))}</span><h2>${esc(ten(m.ten))}</h2>`}${extra}</div></div>`;
   }
   const a = anhSrc(b, m);

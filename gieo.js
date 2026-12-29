@@ -32,7 +32,7 @@ let phien = null; // lần gieo đang mở (để lưu vào ghi chú)
 function gieoRoute(ma) {
   if (!ma) {
     frame('Gieo quẻ');
-    view.innerHTML = `<nav class="menu" style="margin-top:20px">${BO.map(b => `<a href="#/gieo/${b.ma}"><span class="t">${esc(b.ten)}<small>${esc(b.mo)}</small></span><span class="chev">›</span></a>`).join('')}</nav>`;
+    view.innerHTML = `<nav class="menu" style="margin-top:20px">${BO.map(b => `<a href="#/gieo/${b.ma}"><span class="t">${esc(b.ten)}<small>${esc(b.mo)}</small></span><span class="chev">›</span></a>`).join('')}<a href="#/gieo/bat-tu"><span class="t">Bát tự · Ngũ hành<small>Lập tứ trụ từ ngày giờ sinh</small></span><span class="chev">›</span></a></nav>`;
     return;
   }
   const b = BO.find(x => x.ma === ma);

@@ -1,5 +1,5 @@
 'use strict';
-const BAN = '11 · 29/12';
+const BAN = '12 · 29/12';
 // Kho Quẻ – bước 1: khung app, offline, Tra cứu 5 bộ. Gieo quẻ và Ghi chú làm ở bước sau.
 
 const BO = [
@@ -86,7 +86,7 @@ function sapCo(t) {
 async function chonBo() {
   frame('Tra cứu');
   view.innerHTML = `<input type="search" id="q" placeholder="Tìm trên cả 5 bộ (không cần dấu)">
-    <div id="kq"><nav class="menu" style="margin-top:20px">${BO.map(b => `<a href="#/tra-cuu/${b.ma}"><span class="t">${esc(b.ten)}<small>${esc(b.mo)}</small></span><span class="chev">›</span></a>`).join('')}<a href="#/tra-cuu/bat-tu"><span class="t">Bát tự · Ngũ hành<small>Lập tứ trụ từ ngày giờ sinh</small></span><span class="chev">›</span></a></nav></div>`;
+    <div id="kq"><nav class="menu" style="margin-top:20px">${BO.map(b => `<a href="#/tra-cuu/${b.ma}"><span class="t">${esc(b.ten)}<small>${esc(b.mo)}</small></span><span class="chev">›</span></a>`).join('')}</nav></div>`;
   const kq = $('#kq'), ban = kq.innerHTML;
   $('#q').oninput = async e => {
     const q = khongDau(e.target.value.trim());
@@ -197,11 +197,11 @@ async function chiTiet(ma, id) {
 function route() {
   const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (p[0] === 'tra-cuu') {
-    if (p[1] === 'bat-tu') return trangBatTu();
     if (p[2]) return chiTiet(p[1], p[2]);
     if (p[1]) return danhSach(p[1]);
     return chonBo();
   }
+  if (p[0] === 'gieo' && p[1] === 'bat-tu') return trangBatTu();
   if (p[0] === 'gieo') return gieoRoute(p[1]);
   if (p[0] === 'ghi-chu') return trangGhiChu(p[1]);
   return welcome();

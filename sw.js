@@ -1,6 +1,6 @@
 // Lưu app để chạy offline. Đổi CACHE khi cập nhật code hoặc dữ liệu.
 // Ảnh và font nằm ở cache riêng (IMG), không tải lại mỗi lần cập nhật.
-const CACHE = 'kho-que-v11';
+const CACHE = 'kho-que-v12';
 const IMG = 'kho-que-img';
 const CORE = ['./', 'index.html', 'app.js', 'gieo.js', 'ghichu.js', 'battu.js', 'data/tarot-trai-bai.json', 'style.css', 'fonts.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'data/version.json', 'data/kinh-dich.json', 'data/tarot.json', 'data/xam-quan-am.json', 'data/xam-quan-thanh.json'];

@@ -25,6 +25,8 @@ function canhChu() {
   });
 }
 document.fonts?.ready.then(() => canhChu());
+const nghi = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+const khoa = () => view.querySelectorAll('button').forEach(x => x.disabled = true);
 let phien = null; // lần gieo đang mở (để lưu vào ghi chú)
 
 function gieoRoute(ma) {
@@ -52,17 +54,17 @@ const TEN_HAO = { 6: 'Lão âm · động', 7: 'Thiếu dương', 8: 'Thiếu â
 async function gieoKD(b) {
   const d = await load(b.ma);
   let hao = [], xuCuoi = null;
-  const ve = () => {
+  const ve = (moi = 0) => {
     const ch = layCauHoi() || phien?.cau_hoi || '';
     phien = { cau_hoi: ch };
     view.innerHTML = cauHoi() + `
-      <div class="coins">${(xuCuoi || [0, 0, 0]).map(x => xuCuoi ? `<div class="coin ${x === 2 ? 's' : ''}">${x === 3 ? 'Ngửa' : 'Sấp'}</div>` : '<div class="coin" style="opacity:.35"></div>').join('')}</div>
+      <div class="coins" id="coins">${(xuCuoi || [0, 0, 0]).map(x => xuCuoi ? `<div class="coin ${x === 2 ? 's' : ''}${moi ? ' dap' : ''}">${x === 3 ? 'Ngửa' : 'Sấp'}</div>` : '<div class="coin cho"></div>').join('')}</div>
       <p class="center tag" style="margin:0 0 14px">${xuCuoi ? `${xuCuoi.join(' + ')} = ${hao.at(-1)} · ${TEN_HAO[hao.at(-1)]}` : 'Ngửa = 3, sấp = 2. Gieo từ hào 1 (dưới) lên.'}</p>
       <div style="border-top:1px solid var(--rule)">${[6, 5, 4, 3, 2, 1].map(n => {
         const v = hao[n - 1];
         if (!v) return `<div class="haorow cho"><span class="n">Hào ${n}</span><span class="line n"><i></i><i></i></span><span>chưa gieo</span></div>`;
         const y = v === 7 || v === 9, dg = v === 6 || v === 9;
-        return `<div class="haorow${dg ? ' d' : ''}"><span class="n">Hào ${n}</span><span class="line ${y ? 'y' : 'n'}"><i></i>${y ? '' : '<i></i>'}</span><span>${v} · ${TEN_HAO[v]}</span></div>`;
+        return `<div class="haorow${dg ? ' d' : ''}${n > hao.length - moi ? ' moi' : ''}"><span class="n">Hào ${n}</span><span class="line ${y ? 'y' : 'n'}"><i></i>${y ? '' : '<i></i>'}</span><span>${v} · ${TEN_HAO[v]}</span></div>`;
       }).join('')}</div>
       <div style="margin-top:18px">${hao.length < 6 ? btn('g1', `Gieo hào ${hao.length + 1}`) : btn('xem', 'Xem quẻ')}
       <div class="btnrow">${hao.length < 6 ? btn('g6', 'Gieo hết') : ''}${hao.length ? btn('lai', 'Gieo lại') : ''}</div></div>
@@ -70,8 +72,15 @@ async function gieoKD(b) {
         ${[1, 2, 3, 4, 5, 6].map(i => `<p class="haorow" style="justify-content:space-between">Hào ${i} <select id="h${i}">${[7, 8, 9, 6].map(v => `<option value="${v}">${v} · ${TEN_HAO[v]}</option>`).join('')}</select></p>`).join('')}
         ${btn('tay', 'Xem quẻ theo số đã nhập', 'primary')}</details>`;
     const xu = () => { xuCuoi = [0, 1, 2].map(() => rnd(2) ? 3 : 2); return xuCuoi.reduce((a, c) => a + c, 0); };
-    $('#g1') && ($('#g1').onclick = () => { hao.push(xu()); ve(); });
-    $('#g6') && ($('#g6').onclick = () => { while (hao.length < 6) hao.push(xu()); ve(); });
+    const tung = async () => { // 3 đồng xu tung lên, xoay rồi rơi xuống
+      khoa();
+      $('#coins').innerHTML = '<div class="coin lat"></div><div class="coin lat"></div><div class="coin lat"></div>';
+      await nghi(950);
+    };
+    $('#g1') && ($('#g1').onclick = async () => { await tung(); hao.push(xu()); ve(1); });
+    $('#g6') && ($('#g6').onclick = async () => {
+      while (hao.length < 6) { await tung(); hao.push(xu()); ve(1); await nghi(350); }
+    });
     $('#lai') && ($('#lai').onclick = () => { hao = []; xuCuoi = null; ve(); });
     $('#xem') && ($('#xem').onclick = () => ketQuaKD(d, hao, 'ngau-nhien', layCauHoi()));
     $('#tay').onclick = () => ketQuaKD(d, [1, 2, 3, 4, 5, 6].map(i => +$('#h' + i).value), 'nhap-tay', layCauHoi());
@@ -117,7 +126,22 @@ async function gieoVT(b) {
     ketQuaMot(b, q, `<div class="dice">${[a, c].map(n => dieHtml(ten6[n])).join('')}</div>`, 'tren');
   };
   canhChu();
-  $('#g').onclick = () => xem(rnd(6) + 1, rnd(6) + 1, 'ngau-nhien');
+  $('#g').onclick = async () => { // 2 lần lắc xúc xắc, mặt chữ đổi liên tục rồi dừng
+    khoa();
+    const kq = [rnd(6) + 1, rnd(6) + 1], ten = Object.keys(TANG);
+    const hop = document.createElement('div'); hop.className = 'dice'; hop.innerHTML = dieHtml('AH') + dieHtml('AH');
+    $('#g').before(hop); hop.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const o = [...hop.children];
+    for (let lan = 0; lan < 2; lan++) {
+      o[lan].classList.add('lac');
+      const t = setInterval(() => { o[lan].firstChild.textContent = TANG[ten[rnd(6)]]; o[lan].classList.toggle('dai', false); }, 90);
+      await nghi(900); clearInterval(t);
+      const a = ten6[kq[lan]]; o[lan].outerHTML = dieHtml(a).replace('class="die', 'class="die dung'); o[lan] = hop.children[lan];
+      canhChu(); await nghi(350);
+    }
+    await nghi(400);
+    xem(kq[0], kq[1], 'ngau-nhien');
+  };
   $('#tay').onclick = () => xem(+$('#x1').value, +$('#x2').value, 'nhap-tay');
 }
 
@@ -136,22 +160,34 @@ async function gieoXam(b) {
     frame('Xin keo · ' + b.ten);
     const ve = k => {
       view.innerHTML = `${cauHoiDong()}<p class="center tag" style="margin-top:16px">Đã rút được</p>
-        <div class="xamso">Xăm số<b>${q.so}</b></div>
+        <div class="xamso${k ? '' : ' hien'}">Xăm số<b>${q.so}</b></div>
         <p class="center" style="margin:10px 0 0">Xin keo một lần để xác nhận quẻ.</p>
-        <div class="keo">${(k ? KEO[k][2] : ['', '']).map((c, i) => `<span class="${c}" style="${k ? '' : 'opacity:.35'}">${k ? (c ? 'Sấp' : 'Ngửa') : ''}</span>`).join('')}</div>
+        <div class="keo">${(k ? KEO[k][2] : ['', '']).map((c, i) => `<span class="${c}${k ? ' roi' : ''}" style="${k ? '' : 'opacity:.35'}">${k ? (c ? 'Sấp' : 'Ngửa') : ''}</span>`).join('')}</div>
         ${k ? `<p class="center" style="margin:6px 0 0;font-size:20px;font-weight:600">${KEO[k][0]}</p><p class="center tag" style="margin:0">${KEO[k][1]}</p>
           <div style="margin-top:22px">${btn('xemx', 'Xem xăm', 'primary')}</div>`
         : `<div style="margin-top:22px">${btn('k', 'Xin keo')}</div><p class="center tag">hoặc chọn kết quả keo thật</p>
           <div class="btnrow">${Object.entries(KEO).map(([kk, t]) => `<button class="big" data-k="${kk}">${t[0].replace('Keo ', '')}</button>`).join('')}</div>`}`;
       if (k) $('#xemx').onclick = () => { phien = { bo: b.ma, cach, cau_hoi: ch, ket_qua: [{ id: q.id, keo: k }] }; ketQuaMot(b, q, `<span class="badge">${KEO[k][0]}</span>`); };
       else {
-        $('#k').onclick = () => { const a = rnd(2), c = rnd(2); ve(a !== c ? 'thanh' : a ? 'cuoi' : 'am'); };
+        $('#k').onclick = async () => { // tung 2 đồng keo
+          khoa(); view.querySelectorAll('.keo span').forEach((x, i) => { x.style.opacity = 1; x.classList.add('tung' + i); });
+          await nghi(1000);
+          const a = rnd(2), c = rnd(2); ve(a !== c ? 'thanh' : a ? 'cuoi' : 'am');
+        };
         view.querySelectorAll('[data-k]').forEach(x => x.onclick = () => ve(x.dataset.k));
       }
     };
     ve(null);
   };
-  $('#g').onclick = () => keo(d.muc[rnd(d.muc.length)], 'ngau-nhien');
+  $('#g').onclick = async () => { // lắc ống xăm, một thẻ nhảy ra
+    khoa();
+    const q = d.muc[rnd(d.muc.length)];
+    const o = document.createElement('div'); o.className = 'ongxam';
+    o.innerHTML = '<div class="que"></div><div class="que"></div><div class="que"></div><div class="que"></div><div class="que"></div><div class="que ra"></div><div class="ong"></div>';
+    $('#g').before(o); o.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    o.classList.add('lac'); await nghi(1300); o.classList.remove('lac'); o.classList.add('nhay'); await nghi(700);
+    keo(q, 'ngau-nhien');
+  };
   $('#tay').onclick = () => { const q = d.muc.find(m => m.so === +$('#so').value); if (q) keo(q, 'nhap-tay'); };
 }
 
@@ -175,7 +211,7 @@ async function gieoTarot(b) {
   });
 }
 
-function banTarot(b, d, kieu, boc, con) {
+function banTarot(b, d, kieu, boc, con, daXem = 0) {
   frame('Tarot · ' + kieu.ten, { langBtn: true });
   const L = lang === 'en' ? 'en' : 'vi';
   view.innerHTML = `${cauHoiDong()}
@@ -183,15 +219,16 @@ function banTarot(b, d, kieu, boc, con) {
       const m = d.muc.find(x => x.id === r.id), ks = m.noi_dung[L] || m.noi_dung.vi;
       const nghia = ks.find(k => k.ma === (r.nguoc ? 'nguoc' : 'xuoi'));
       const vb = nghia ? (Array.isArray(nghia.van_ban) ? nghia.van_ban.join(' ') : nghia.van_ban) : '';
-      return `<section class="card"><img class="${r.nguoc ? 'nguoc' : ''}" src="images/tarot/${esc(m.anh)}" alt="${esc(ten(m.ten))}">
+      const lat = i >= daXem;
+      return `<section class="card${lat ? ' moi' : ''}" style="--tre:${(i - daXem) * 0.35}s"><div class="la"><div class="mat"><img class="${r.nguoc ? 'nguoc' : ''}" src="images/tarot/${esc(m.anh)}" alt="${esc(ten(m.ten))}"></div><div class="lung" aria-hidden="true"><span>✦</span></div></div>
         <div class="t"><span>${kieu.vi_tri?.[i] ? esc(kieu.vi_tri[i]).toUpperCase() : 'LÁ ' + (i + 1)}</span><b>${esc(ten(m.ten))}</b>
         <span class="tag" style="${r.nguoc ? 'color:var(--accent)' : ''}">${r.nguoc ? (L === 'en' ? 'Reversed' : 'Ngược') : (L === 'en' ? 'Upright' : 'Xuôi')}</span>
         <p>${esc(vb)}</p><a href="${lk('tarot', m)}">Đọc toàn bộ lá ›</a></div></section>`;
     }).join('')}
     <div style="margin-top:18px">${kieu.them && con() ? btn('them', 'Bốc thêm 1 lá') : ''}</div>
     ${nutCuoi('tarot', 'Thoát trải bài')}`;
-  $('#them') && ($('#them').onclick = () => { boc(1); banTarot(b, d, kieu, boc, con); window.scrollTo(0, document.body.scrollHeight); });
-  $('#lang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set('lang', lang); banTarot(b, d, kieu, boc, con); };
+  $('#them') && ($('#them').onclick = () => { const n = phien.ket_qua.length; boc(1); banTarot(b, d, kieu, boc, con, n); view.querySelector('.card.moi')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  $('#lang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set('lang', lang); banTarot(b, d, kieu, boc, con, phien.ket_qua.length); };
   ganNutCuoi('tarot');
 }
 

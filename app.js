@@ -1,4 +1,5 @@
 'use strict';
+const BAN = '9 · 29/12';
 // Kho Quẻ – bước 1: khung app, offline, Tra cứu 5 bộ. Gieo quẻ và Ghi chú làm ở bước sau.
 
 const BO = [
@@ -73,7 +74,8 @@ function welcome() {
       <a href="#/tra-cuu"><span class="num">II</span><span class="t">Tra cứu<small>378 quẻ và lá bài, tìm không dấu</small></span><span class="chev">›</span></a>
       <a href="#/ghi-chu"><span class="num">III</span><span class="t">Ghi chú<small>Các lần gieo đã lưu</small></span><span class="chev">›</span></a>
     </nav>
-    <p class="foot">KINH DỊCH · VĂN THÙ · TAROT · QUAN ÂM · QUAN THÁNH</p>`;
+    <p class="foot">KINH DỊCH · VĂN THÙ · TAROT · QUAN ÂM · QUAN THÁNH</p>
+    <p class="foot" style="margin-top:10px;letter-spacing:0">Bản ${BAN}</p>`;
 }
 
 function sapCo(t) {
